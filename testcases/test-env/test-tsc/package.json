@@ -1,0 +1,30 @@
+{
+  "name": "test",
+  "dependencies": {
+    "@post-quantumqoin/qoin-web3": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "version": "0.0.1",
+  "description": "Test case for importing qoin-web3.js.",
+  "main": "index.js",
+  "private": true,
+  "publishConfig": {
+    "access": "private"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "clean": "rm -rf node_modules package-lock.json *.js *.d.ts",
+    "postinstall": "find node_modules | grep package.json",
+    "test": "npm run build && node index.js"
+  },
+  "keywords": [
+    "qoin",
+    "tests",
+    "typescipt"
+  ],
+  "type": "${PKG_TYPE}",
+  "author": "Post-Quantum Qoin",
+  "license": "SEE LICENSE IN LICENSE"
+}
