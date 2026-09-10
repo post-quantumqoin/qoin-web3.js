@@ -1,0 +1,79 @@
+name: "Bug Report"
+description: "Open an issue for a bug in qoin-web3.js"
+title: "Add Bug Title Here"
+labels: [ "investigate" ]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **READ THIS FIRST** and follow all instructions, please. `:)`
+
+        Thank you for taking the time to report an issue. This form is for reporting **bugs within qoin-web3.js**.
+
+        If you are uncertain whether this is a library bug, please [start a discussion](https://github.com/post-quantumqoin/qoin-web3.js/discussions) first.
+  - type: input
+    id: version
+    attributes:
+      label: qoin-web3.js version
+      description: What version of qoin-web3.js are you using?
+      placeholder: 0.1.x
+    validations:
+      required: true
+  - type: input
+    id: search-terms
+    attributes:
+      label: Search Terms
+      description: Have you searched through the [issues](https://github.com/post-quantumqoin/qoin-web3.js/issues) and [discussions](https://github.com/post-quantumqoin/qoin-web3.js/discussions)? Include the search terms you tried.
+      placeholder: e.g. abi, network, utf8
+  - type: textarea
+    id: about-the-bug
+    attributes:
+      label: Describe the Problem
+      description: Please describe what you expected to happen vs what did happen?
+      placeholder: What happened?
+    validations:
+      required: true    
+  - type: textarea
+    id: code-snippet
+    attributes:
+      label: Code Snippet
+      description: If possible, include a short, self-contained code snippet that reproduces the issue.
+      placeholder: e.g. provider.getBlockNumber()
+      render: shell
+  - type: textarea
+    id: contract-abi
+    attributes:
+      label: Contract ABI
+      description: If this involves a contract, please include any **concise and relevant** ABI fragments.
+      placeholder: e.g. [ 'function balanceOf(address owner) view returns (uint)' ]
+      render: shell
+  - type: textarea
+    id: errors
+    attributes:
+      label: Errors
+      description: If there is an error, please include the **entire error** (redacting any sensitive information).
+      placeholder: "e.g. Error: invalid name (code='INVALID_ARGUMENT, ...)"
+      render: shell
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: What environment, platforms or frameworks are you using? Select all that apply.
+      multiple: true
+      options:
+        - Qoin network
+        - Ethereum compatibility mode
+        - node.js
+        - Browser (Chrome, Safari, etc)
+        - React Native/Expo/JavaScriptCore
+        - Hardhat
+        - Geth
+        - Parity
+        - Ganache
+        - Other (please specify)
+  - type: input
+    id: other-envrionment
+    attributes:
+      label: Environment (Other)
+      placeholder: anything else?
