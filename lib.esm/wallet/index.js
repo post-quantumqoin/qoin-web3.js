@@ -22,4 +22,12 @@ export { isCrowdsaleJson, decryptCrowdsaleJson } from "./json-crowdsale.js";
 export { isKeystoreJson, decryptKeystoreJsonSync, decryptKeystoreJson, encryptKeystoreJson, encryptKeystoreJsonSync } from "./json-keystore.js";
 export { Mnemonic } from "./mnemonic.js";
 export { Wallet } from "./wallet.js";
+export { PqcWallet } from "./pqc-wallet.js";
+export { PqcHDWallet } from "./pqc-hd-wallet.js";
+export { MultiPqcHDWallet, createRandomPqcHDWallets, restorePqcHDWallets } from "./multi-pqc-hd-wallet.js";
+export { createRandomHDWallet, restoreHDWallet } from "./create-hd-wallet.js";
+export { importPrivateKeyWallet } from "./import-private-key-wallet.js";
+export { getMnemonicEntropyLength, validateMnemonicEntropy } from "./mnemonic-entropy.js";
+export { decodePqcPrivateKey, encodePqcPrivateKey, validatePqcPrivateKey } from "./pqc-private-key-codec.js";
+export { PrivateKeyExportUnsupportedError, QoinWalletError } from "./wallet-errors.js";
 //# sourceMappingURL=index.js.map

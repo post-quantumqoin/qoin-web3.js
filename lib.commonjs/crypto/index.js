@@ -6,7 +6,7 @@
  *  @_section: api/crypto:Cryptographic Functions   [about-crypto]
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.lock = exports.Signature = exports.SigningKey = exports.scryptSync = exports.scrypt = exports.pbkdf2 = exports.sha512 = exports.sha256 = exports.ripemd160 = exports.keccak256 = exports.randomBytes = exports.computeHmac = void 0;
+exports.lock = exports.UnsupportedPqcAlgorithmError = exports.QoinCryptoError = exports.PqcKeyNotFoundError = exports.InvalidPqcSeedError = exports.InvalidPqcPrivateKeyError = exports.serializePqcCertPubkey = exports.serializePqcCertificate = exports.getPqcCertKeyType = exports.createPqcCertPubkey = exports.createPqcCertificate = exports.copyKeyReference = exports.QOIN_DEFAULT_PQC_ALGORITHM = exports.isPqcAlgorithm = exports.getPqcAlgorithmInfo = exports.getPqcAlgorithmById = exports.Signature = exports.SigningKey = exports.scryptSync = exports.scrypt = exports.pbkdf2 = exports.sha512 = exports.sha256 = exports.ripemd160 = exports.keccak256 = exports.randomBytes = exports.computeHmac = void 0;
 null;
 // We import all these so we can export lock()
 const hmac_js_1 = require("./hmac.js");
@@ -29,6 +29,25 @@ var signing_key_js_1 = require("./signing-key.js");
 Object.defineProperty(exports, "SigningKey", { enumerable: true, get: function () { return signing_key_js_1.SigningKey; } });
 var signature_js_1 = require("./signature.js");
 Object.defineProperty(exports, "Signature", { enumerable: true, get: function () { return signature_js_1.Signature; } });
+var pqc_algorithm_js_1 = require("./pqc-algorithm.js");
+Object.defineProperty(exports, "getPqcAlgorithmById", { enumerable: true, get: function () { return pqc_algorithm_js_1.getPqcAlgorithmById; } });
+Object.defineProperty(exports, "getPqcAlgorithmInfo", { enumerable: true, get: function () { return pqc_algorithm_js_1.getPqcAlgorithmInfo; } });
+Object.defineProperty(exports, "isPqcAlgorithm", { enumerable: true, get: function () { return pqc_algorithm_js_1.isPqcAlgorithm; } });
+Object.defineProperty(exports, "QOIN_DEFAULT_PQC_ALGORITHM", { enumerable: true, get: function () { return pqc_algorithm_js_1.QOIN_DEFAULT_PQC_ALGORITHM; } });
+var key_reference_js_1 = require("./key-reference.js");
+Object.defineProperty(exports, "copyKeyReference", { enumerable: true, get: function () { return key_reference_js_1.copyKeyReference; } });
+var pqc_certificate_js_1 = require("./pqc-certificate.js");
+Object.defineProperty(exports, "createPqcCertificate", { enumerable: true, get: function () { return pqc_certificate_js_1.createPqcCertificate; } });
+Object.defineProperty(exports, "createPqcCertPubkey", { enumerable: true, get: function () { return pqc_certificate_js_1.createPqcCertPubkey; } });
+Object.defineProperty(exports, "getPqcCertKeyType", { enumerable: true, get: function () { return pqc_certificate_js_1.getPqcCertKeyType; } });
+Object.defineProperty(exports, "serializePqcCertificate", { enumerable: true, get: function () { return pqc_certificate_js_1.serializePqcCertificate; } });
+Object.defineProperty(exports, "serializePqcCertPubkey", { enumerable: true, get: function () { return pqc_certificate_js_1.serializePqcCertPubkey; } });
+var crypto_errors_js_1 = require("./crypto-errors.js");
+Object.defineProperty(exports, "InvalidPqcPrivateKeyError", { enumerable: true, get: function () { return crypto_errors_js_1.InvalidPqcPrivateKeyError; } });
+Object.defineProperty(exports, "InvalidPqcSeedError", { enumerable: true, get: function () { return crypto_errors_js_1.InvalidPqcSeedError; } });
+Object.defineProperty(exports, "PqcKeyNotFoundError", { enumerable: true, get: function () { return crypto_errors_js_1.PqcKeyNotFoundError; } });
+Object.defineProperty(exports, "QoinCryptoError", { enumerable: true, get: function () { return crypto_errors_js_1.QoinCryptoError; } });
+Object.defineProperty(exports, "UnsupportedPqcAlgorithmError", { enumerable: true, get: function () { return crypto_errors_js_1.UnsupportedPqcAlgorithmError; } });
 /**
  *  Once called, prevents any future change to the underlying cryptographic
  *  primitives using the ``.register`` feature for hooks.
