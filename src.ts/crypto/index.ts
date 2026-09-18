@@ -31,6 +31,20 @@ export {
 
 export { SigningKey } from "./signing-key.js";
 export { Signature } from "./signature.js";
+export { getPqcAlgorithmById, getPqcAlgorithmInfo, isPqcAlgorithm, QOIN_DEFAULT_PQC_ALGORITHM } from "./pqc-algorithm.js";
+export { copyKeyReference } from "./key-reference.js";
+export {
+    createPqcCertificate, createPqcCertPubkey, getPqcCertKeyType,
+    serializePqcCertificate, serializePqcCertPubkey
+} from "./pqc-certificate.js";
+export {
+    InvalidPqcPrivateKeyError, InvalidPqcSeedError, PqcKeyNotFoundError,
+    QoinCryptoError, UnsupportedPqcAlgorithmError
+} from "./crypto-errors.js";
+export type { PqcAlgorithm, PqcAlgorithmInfo, PqcSignatureType } from "./pqc-algorithm.js";
+export type { PqcKeyReference } from "./key-reference.js";
+export type { PqcKeyPairResult, PqcCryptoProvider } from "./pqc-crypto-provider.js";
+export type { PQCCert, PqcCertKeyType, PqcCertPubkey, PqcKeypair } from "./pqc-certificate.js";
 
 /**
  *  Once called, prevents any future change to the underlying cryptographic

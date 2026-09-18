@@ -49,6 +49,7 @@ export {
 } from "./utf8.js";
 
 export { uuidV4 } from "./uuid.js";
+export { zeroize } from "./zeroize.js";
 
 /////////////////////////////
 // Types

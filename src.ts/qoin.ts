@@ -43,6 +43,29 @@ export {
     lock,
     Signature, SigningKey
 } from "./crypto/index.js";
+export {
+    getPqcAlgorithmById, getPqcAlgorithmInfo, isPqcAlgorithm,
+    QOIN_DEFAULT_PQC_ALGORITHM, copyKeyReference,
+    createPqcCertificate, createPqcCertPubkey, getPqcCertKeyType,
+    serializePqcCertificate, serializePqcCertPubkey,
+    InvalidPqcPrivateKeyError, InvalidPqcSeedError, PqcKeyNotFoundError,
+    QoinCryptoError, UnsupportedPqcAlgorithmError
+} from "./crypto/index.js";
+export type {
+    PqcAlgorithm, PqcAlgorithmInfo, PqcSignatureType, PqcKeyPairResult,
+    PqcCryptoProvider, PqcKeyReference,
+    PQCCert, PqcCertKeyType, PqcCertPubkey, PqcKeypair
+} from "./crypto/index.js";
+
+export {
+    derivePqcAccountSeed, derivePqcChildNode, derivePqcMasterNode, derivePqcNodeFromPath,
+    formatPqcPath, parsePqcPath,
+    QOIN_PQC_DERIVATION_DOMAIN, QOIN_PQC_DERIVATION_VERSION
+} from "./derivation/index.js";
+export type {
+    PqcDerivationPath, PqcHDChildNodeOptions, PqcHDMasterNodeOptions, PqcHDNode,
+    PqcHDNodeContext, PqcHDNodePathOptions, PqcKeyDerivationOptions
+} from "./derivation/index.js";
 
 export {
     id,
@@ -117,7 +140,13 @@ export {
 export {
     Mnemonic,
     BaseWallet, HDNodeWallet, HDNodeVoidWallet,
-    Wallet,
+    Wallet, PqcWallet, PqcHDWallet, MultiPqcHDWallet,
+
+    createRandomHDWallet, restoreHDWallet, createRandomPqcHDWallets, restorePqcHDWallets, importPrivateKeyWallet,
+    getMnemonicEntropyLength, validateMnemonicEntropy,
+
+    decodePqcPrivateKey, encodePqcPrivateKey, validatePqcPrivateKey,
+    PrivateKeyExportUnsupportedError, QoinWalletError,
 
     defaultPath,
 
@@ -126,6 +155,17 @@ export {
 
     decryptCrowdsaleJson, decryptKeystoreJsonSync, decryptKeystoreJson,
     encryptKeystoreJson, encryptKeystoreJsonSync,
+} from "./wallet/index.js";
+export type {
+    CreateEccHDWalletOptions, CreateHDWalletOptions, CreateMultiPqcHDWalletUnifiedOptions, CreatePqcHDWalletOptions,
+    DecodedPqcPrivateKey,
+    CreateMultiPqcHDWalletOptions,
+    ImportEccPrivateKeyOptions, ImportPqcPrivateKeyOptions, ImportPrivateKeyWalletOptions,
+    MultiPqcHDWalletOptions, MultiPqcSignature, MultiPqcSignatureEntry,
+    PqcHDWalletOptions, PqcPersistedKeyReference, PqcSignature,
+    PqcWalletData, PqcWalletInit, PqcWalletOptions, PqcWalletSource,
+    RestoreEccHDWalletOptions, RestoreHDWalletOptions, RestoreMultiPqcHDWalletOptions, RestorePqcHDWalletOptions,
+    MnemonicWordCount, WalletKeyType
 } from "./wallet/index.js";
 
 export {
