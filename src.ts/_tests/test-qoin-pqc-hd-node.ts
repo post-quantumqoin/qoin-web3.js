@@ -14,9 +14,9 @@ describe("Qoin PQC HD node derivation", function() {
             [ "Falcon512", "Falcon1024", "Dilithium3", "Dilithium5" ].map((algorithm) =>
                 getPqcAlgorithmInfo(algorithm as "Falcon512" | "Falcon1024" | "Dilithium3" | "Dilithium5").id
             ),
-            [ 4, 5, 6, 7 ]
+            [ 5, 6, 7, 8 ]
         );
-        assert.deepEqual([ 4, 5, 6, 7 ].map(getPqcAlgorithmById),
+        assert.deepEqual([ 5, 6, 7, 8 ].map(getPqcAlgorithmById),
             [ "Falcon512", "Falcon1024", "Dilithium3", "Dilithium5" ]);
     });
 
@@ -26,15 +26,15 @@ describe("Qoin PQC HD node derivation", function() {
             masterSeed, algorithm: "Falcon512", networkId: 42, path
         });
 
-        assert.equal(hexlify(root.seed), "0xab57052f6f1969e3383abb33793174f94585d550d65cf7bcd80a67c020202b25");
-        assert.equal(hexlify(root.chainCode), "0xf9a12aa2cced9ef53269992f2aa65c4f7742514e8393b2211694c5094d032c5b");
+        assert.equal(hexlify(root.seed), "0x052a2c23f6bf6d4d2565bc4def43b013d20a430c880ed5e38a542032067e9d2f");
+        assert.equal(hexlify(root.chainCode), "0x95bea6544a490871a72b70fd26b50d39c9fae380d24f8831842b474bb901bac9");
         assert.equal(node.depth, 5);
         assert.equal(node.index, 0x80000000);
         assert.equal(node.seed.length, 32);
         assert.equal(node.chainCode.length, 32);
-        assert.equal(hexlify(node.seed), "0x25e11d5e6225746faf2e310a7437cfd253e4c9df537300ba15578d0e385e208b");
-        assert.equal(hexlify(node.chainCode), "0x18b8eb374f3ff38c626d8003bda64367c9f2c30c254947461140a27ad56f8848");
-        assert.equal(node.parentFingerprint, "0x83bc5d0e");
+        assert.equal(hexlify(node.seed), "0x3398358ca497c3e3a5b9ab077c06e9bc8516afc0b6d1b13800ff9b7fec6c8f56");
+        assert.equal(hexlify(node.chainCode), "0x86d12bf4b87aee85d51edf909dba53a15d6012101920418432f0ccd33b4c2e94");
+        assert.equal(node.parentFingerprint, "0x5d7b6f63");
     });
 
     it("derives each child from its parent seed and chain code", function() {
@@ -93,7 +93,7 @@ describe("Qoin PQC HD node derivation", function() {
         assert.equal(accountSeed.length, 48);
         assert.equal(
             hexlify(accountSeed),
-            "0xafe2f0504b213baed511cda52b1bd301bc3b910ce0f5676d0246555258c1698aa6ae708e8d9d7943787e24014d67f1f5"
+            "0xa9cdaa3efef79a7a468a4f942308ed5ab669ad3d41b6f5cedd94aeaedbdecc015e5084690016b611ec4ad8eb0331dc47"
         );
         assert.deepEqual(accountSeed, accountSeedAgain);
         assert.notDeepEqual(accountSeed.slice(0, 32), node.seed);

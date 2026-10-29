@@ -44,7 +44,9 @@ export { PqcWallet } from "./pqc-wallet.js";
 export { PqcWalletSigner } from "./pqc-wallet-signer.js";
 export { signPqcTransaction } from "./pqc-transaction-signing.js";
 export { PqcHDWallet } from "./pqc-hd-wallet.js";
-export { MultiPqcHDWallet, createRandomPqcHDWallets, restorePqcHDWallets } from "./multi-pqc-hd-wallet.js";
+export {
+    MultiPqcHDWallet, createRandomMultiPqcHDWallet, createRandomPqcHDWallets, restorePqcHDWallets
+} from "./multi-pqc-hd-wallet.js";
 export { createRandomHDWallet, restoreHDWallet } from "./create-hd-wallet.js";
 export { importPrivateKeyWallet } from "./import-private-key-wallet.js";
 export { getMnemonicEntropyLength, validateMnemonicEntropy } from "./mnemonic-entropy.js";
@@ -60,9 +62,7 @@ export type {
 } from "./json-keystore.js"
 
 export type { PqcHDWalletOptions } from "./pqc-hd-wallet.js";
-export type {
-    CreateMultiPqcHDWalletOptions, MultiPqcHDWalletOptions, MultiPqcSignature, MultiPqcSignatureEntry
-} from "./multi-pqc-hd-wallet.js";
+export type { CreateMultiPqcHDWalletOptions, MultiPqcHDWalletOptions } from "./multi-pqc-hd-wallet.js";
 export type { PqcWalletInit, PqcWalletOptions } from "./pqc-wallet.js";
 export type { PqcAccount, PqcAccountType } from "./pqc-account.js";
 export type { DecodedPqcPrivateKey } from "./pqc-private-key-codec.js";

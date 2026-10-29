@@ -16,7 +16,7 @@ export function createRandomHDWallet(options: CreatePqcHDWalletOptions): Promise
 export function createRandomHDWallet(options: CreateMultiPqcHDWalletUnifiedOptions): Promise<MultiPqcHDWallet>;
 export async function createRandomHDWallet(options: CreateHDWalletOptions): Promise<HDNodeWallet | PqcHDWallet | MultiPqcHDWallet> {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) { return await MultiPqcHDWallet.createRandom(options); }
+        if (options.walletMode === "multi") { return await MultiPqcHDWallet.createRandom(options); }
         return await PqcHDWallet.createRandom(options);
     }
 
@@ -34,7 +34,7 @@ export function restoreHDWallet(options: RestorePqcHDWalletOptions): Promise<Pqc
 export function restoreHDWallet(options: RestoreMultiPqcHDWalletOptions): Promise<MultiPqcHDWallet>;
 export async function restoreHDWallet(options: RestoreHDWalletOptions): Promise<HDNodeWallet | PqcHDWallet | MultiPqcHDWallet> {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) { return await MultiPqcHDWallet.fromPhrase(options.phrase, options); }
+        if (options.walletMode === "multi") { return await MultiPqcHDWallet.fromPhrase(options.phrase, options); }
         return await PqcHDWallet.fromPhrase(options.phrase, options);
     }
 

@@ -148,7 +148,10 @@ export {
     BaseWallet, HDNodeWallet, HDNodeVoidWallet,
     Wallet, PqcWallet, PqcWalletSigner, PqcHDWallet, MultiPqcHDWallet,
 
-    createRandomHDWallet, restoreHDWallet, createRandomPqcHDWallets, restorePqcHDWallets, importPrivateKeyWallet,
+    signPqcTransaction,
+
+    createRandomHDWallet, createRandomMultiPqcHDWallet, restoreHDWallet,
+    createRandomPqcHDWallets, restorePqcHDWallets, importPrivateKeyWallet,
     getMnemonicEntropyLength, validateMnemonicEntropy,
 
     decodePqcPrivateKey, encodePqcPrivateKey, validatePqcPrivateKey,
