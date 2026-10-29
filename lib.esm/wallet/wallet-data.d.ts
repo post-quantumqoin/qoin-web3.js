@@ -15,10 +15,4 @@ export interface PqcWalletData {
     readonly path?: string;
     readonly derivationVersion?: number;
 }
-export interface PqcSignature {
-    readonly version: number;
-    readonly algorithm: PqcAlgorithm;
-    readonly publicKey: string;
-    readonly signature: string;
-}
 //# sourceMappingURL=wallet-data.d.ts.map

@@ -1,5 +1,5 @@
 export type PqcAlgorithm = "Falcon512" | "Falcon1024" | "Dilithium3" | "Dilithium5";
-export type PqcSignatureType = 4 | 5 | 6 | 7;
+export type PqcSignatureType = 5 | 6 | 7 | 8;
 export interface PqcAlgorithmInfo {
     readonly id: PqcSignatureType;
     readonly name: PqcAlgorithm;

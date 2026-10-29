@@ -1,0 +1,1 @@
+{"version":3,"file":"pqc-transaction-signing.d.ts","sourceRoot":"","sources":["../../src.ts/wallet/pqc-transaction-signing.ts"],"names":[],"mappings":"AAIA,OAAO,KAAK,EAAE,kBAAkB,EAAE,MAAM,0BAA0B,CAAC;AACnE,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,kBAAkB,CAAC;AAEnD,0EAA0E;AAC1E,wBAAsB,kBAAkB,CAAC,OAAO,EAAE,UAAU,EAAE,EAAE,EAAE,kBAAkB,GAAG,OAAO,CAAC,MAAM,CAAC,CAQrG"}

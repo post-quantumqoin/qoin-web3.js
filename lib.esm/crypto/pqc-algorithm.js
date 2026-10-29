@@ -1,7 +1,7 @@
 export const QOIN_DEFAULT_PQC_ALGORITHM = "Falcon512";
 const algorithms = {
     Falcon512: {
-        id: 4,
+        id: 5,
         name: "Falcon512",
         seedLength: 48,
         publicKeyLength: 897,
@@ -11,7 +11,7 @@ const algorithms = {
         supportsPrivateKeyImport: false
     },
     Falcon1024: {
-        id: 5,
+        id: 6,
         name: "Falcon1024",
         seedLength: 48,
         publicKeyLength: 1793,
@@ -21,7 +21,7 @@ const algorithms = {
         supportsPrivateKeyImport: false
     },
     Dilithium3: {
-        id: 6,
+        id: 7,
         name: "Dilithium3",
         seedLength: 32,
         publicKeyLength: 1952,
@@ -31,7 +31,7 @@ const algorithms = {
         supportsPrivateKeyImport: false
     },
     Dilithium5: {
-        id: 7,
+        id: 8,
         name: "Dilithium5",
         seedLength: 32,
         publicKeyLength: 2592,

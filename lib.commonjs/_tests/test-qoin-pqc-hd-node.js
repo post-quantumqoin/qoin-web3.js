@@ -7,23 +7,23 @@ const masterSeed = new Uint8Array(Array.from({ length: 64 }, (_, index) => index
 const path = "m/44'/999'/0'/0'/0'";
 describe("Qoin PQC HD node derivation", function () {
     it("matches core-types SigType IDs", function () {
-        assert_1.default.deepEqual(["Falcon512", "Falcon1024", "Dilithium3", "Dilithium5"].map((algorithm) => (0, index_js_1.getPqcAlgorithmInfo)(algorithm).id), [4, 5, 6, 7]);
-        assert_1.default.deepEqual([4, 5, 6, 7].map(index_js_1.getPqcAlgorithmById), ["Falcon512", "Falcon1024", "Dilithium3", "Dilithium5"]);
+        assert_1.default.deepEqual(["Falcon512", "Falcon1024", "Dilithium3", "Dilithium5"].map((algorithm) => (0, index_js_1.getPqcAlgorithmInfo)(algorithm).id), [5, 6, 7, 8]);
+        assert_1.default.deepEqual([5, 6, 7, 8].map(index_js_1.getPqcAlgorithmById), ["Falcon512", "Falcon1024", "Dilithium3", "Dilithium5"]);
     });
     it("derives a five-level hardened node tree", function () {
         const root = (0, index_js_1.derivePqcMasterNode)({ masterSeed, algorithm: "Falcon512", networkId: 42 });
         const node = (0, index_js_1.derivePqcNodeFromPath)({
             masterSeed, algorithm: "Falcon512", networkId: 42, path
         });
-        assert_1.default.equal((0, index_js_1.hexlify)(root.seed), "0xab57052f6f1969e3383abb33793174f94585d550d65cf7bcd80a67c020202b25");
-        assert_1.default.equal((0, index_js_1.hexlify)(root.chainCode), "0xf9a12aa2cced9ef53269992f2aa65c4f7742514e8393b2211694c5094d032c5b");
+        assert_1.default.equal((0, index_js_1.hexlify)(root.seed), "0x052a2c23f6bf6d4d2565bc4def43b013d20a430c880ed5e38a542032067e9d2f");
+        assert_1.default.equal((0, index_js_1.hexlify)(root.chainCode), "0x95bea6544a490871a72b70fd26b50d39c9fae380d24f8831842b474bb901bac9");
         assert_1.default.equal(node.depth, 5);
         assert_1.default.equal(node.index, 0x80000000);
         assert_1.default.equal(node.seed.length, 32);
         assert_1.default.equal(node.chainCode.length, 32);
-        assert_1.default.equal((0, index_js_1.hexlify)(node.seed), "0x25e11d5e6225746faf2e310a7437cfd253e4c9df537300ba15578d0e385e208b");
-        assert_1.default.equal((0, index_js_1.hexlify)(node.chainCode), "0x18b8eb374f3ff38c626d8003bda64367c9f2c30c254947461140a27ad56f8848");
-        assert_1.default.equal(node.parentFingerprint, "0x83bc5d0e");
+        assert_1.default.equal((0, index_js_1.hexlify)(node.seed), "0x3398358ca497c3e3a5b9ab077c06e9bc8516afc0b6d1b13800ff9b7fec6c8f56");
+        assert_1.default.equal((0, index_js_1.hexlify)(node.chainCode), "0x86d12bf4b87aee85d51edf909dba53a15d6012101920418432f0ccd33b4c2e94");
+        assert_1.default.equal(node.parentFingerprint, "0x5d7b6f63");
     });
     it("derives each child from its parent seed and chain code", function () {
         const root = (0, index_js_1.derivePqcMasterNode)({ masterSeed, algorithm: "Falcon512", networkId: 42 });
@@ -72,7 +72,7 @@ describe("Qoin PQC HD node derivation", function () {
         assert_1.default.equal(node.seed.length, 32);
         assert_1.default.equal(node.chainCode.length, 32);
         assert_1.default.equal(accountSeed.length, 48);
-        assert_1.default.equal((0, index_js_1.hexlify)(accountSeed), "0xafe2f0504b213baed511cda52b1bd301bc3b910ce0f5676d0246555258c1698aa6ae708e8d9d7943787e24014d67f1f5");
+        assert_1.default.equal((0, index_js_1.hexlify)(accountSeed), "0xa9cdaa3efef79a7a468a4f942308ed5ab669ad3d41b6f5cedd94aeaedbdecc015e5084690016b611ec4ad8eb0331dc47");
         assert_1.default.deepEqual(accountSeed, accountSeedAgain);
         assert_1.default.notDeepEqual(accountSeed.slice(0, 32), node.seed);
     });

@@ -14,14 +14,18 @@ import { sha256, sha512 } from "./sha2.js";
 export { computeHmac, randomBytes, keccak256, ripemd160, sha256, sha512, pbkdf2, scrypt, scryptSync };
 export { SigningKey } from "./signing-key.js";
 export { Signature } from "./signature.js";
+export { getPqcAlgorithmSignatureType, SignatureType } from "./pqc-signature-types.js";
+export { serializePqcSignatureEnvelope } from "./pqc-signature-codec.js";
+export { getPqcDelegatedAddress } from "./pqc-address.js";
 export { getPqcAlgorithmById, getPqcAlgorithmInfo, isPqcAlgorithm, QOIN_DEFAULT_PQC_ALGORITHM } from "./pqc-algorithm.js";
 export { copyKeyReference } from "./key-reference.js";
-export { createPqcCertificate, createPqcCertPubkey, getPqcCertKeyType, serializePqcCertificate, serializePqcCertPubkey } from "./pqc-certificate.js";
+export { comparePqcAlgorithms, copyPqcCertificate, createPqcCertificate, createPqcCertPubkey, getPqcCertificateHash, getPqcCertKeyType, isSamePqcCertificate, sortPqcAlgorithms, PqcAddressScheme, serializePqcCertificate, serializePqcCertPubkey } from "./pqc-certificate.js";
 export { InvalidPqcPrivateKeyError, InvalidPqcSeedError, PqcKeyNotFoundError, QoinCryptoError, UnsupportedPqcAlgorithmError } from "./crypto-errors.js";
 export type { PqcAlgorithm, PqcAlgorithmInfo, PqcSignatureType } from "./pqc-algorithm.js";
 export type { PqcKeyReference } from "./key-reference.js";
 export type { PqcKeyPairResult, PqcCryptoProvider } from "./pqc-crypto-provider.js";
 export type { PQCCert, PqcCertKeyType, PqcCertPubkey, PqcKeypair } from "./pqc-certificate.js";
+export type { DelegatedSignatureEnvelope, MultiPqcSignatureEnvelope, PqcAlgorithmSignature, PqcAlgorithmSignatureType, SignatureEnvelope } from "./pqc-signature-types.js";
 /**
  *  Once called, prevents any future change to the underlying cryptographic
  *  primitives using the ``.register`` feature for hooks.

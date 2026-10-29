@@ -16,6 +16,8 @@ export { getDefaultProvider } from "./default-provider.js";
 export { EnsResolver, MulticoinProviderPlugin } from "./ens-resolver.js";
 export { Network } from "./network.js";
 export { NonceManager } from "./signer-noncemanager.js";
+export { PqcTransactionResponse } from "./pqc-transaction-response.js";
+export { broadcastPqcTransaction } from "./broadcast-pqc-transaction.js";
 export { NetworkPlugin, GasCostPlugin, EnsPlugin, FeeDataNetworkPlugin, FetchUrlFeeDataNetworkPlugin, } from "./plugins-network.js";
 export { Block, FeeData, Log, TransactionReceipt, TransactionResponse, copyRequest, } from "./provider.js";
 export { FallbackProvider } from "./provider-fallback.js";

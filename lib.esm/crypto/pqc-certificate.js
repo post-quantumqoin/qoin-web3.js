@@ -1,3 +1,8 @@
+import { sha256 } from "./sha2.js";
+/** The only PQC address derivation scheme supported by qoin-web3.js. */
+export const PqcAddressScheme = Object.freeze({
+    CanonicalCBOR: 1
+});
 const certificateKeyTypes = {
     Falcon512: "falcon512",
     Falcon1024: "falcon1024",
@@ -7,18 +12,54 @@ const certificateKeyTypes = {
 export function getPqcCertKeyType(algorithm) {
     return certificateKeyTypes[algorithm];
 }
+/**
+ * Compares algorithms using the qoin-shor certificate wire-type ordering.
+ * This ordering is also used to select the public key that defines a
+ * multi-PQC delegated address.
+ */
+export function comparePqcAlgorithms(left, right) {
+    const leftType = getPqcCertKeyType(left);
+    const rightType = getPqcCertKeyType(right);
+    return leftType < rightType ? -1 : leftType > rightType ? 1 : 0;
+}
+export function sortPqcAlgorithms(algorithms) {
+    return [...algorithms].sort(comparePqcAlgorithms);
+}
 export function createPqcCertPubkey(algorithm, publicKey) {
     return { type: getPqcCertKeyType(algorithm), publicKey: new Uint8Array(publicKey) };
 }
-export function createPqcCertificate(keypairs, version = 0) {
-    assertUint8(version, "certificate version");
+export function createPqcCertificate(keypairs) {
     const publicKeys = keypairs.map((keypair) => createPqcCertPubkey(keypair.algorithm, keypair.publicKey));
     publicKeys.sort((left, right) => left.type < right.type ? -1 : left.type > right.type ? 1 : 0);
-    return { publicKeys, version };
+    return { publicKeys, version: PqcAddressScheme.CanonicalCBOR };
 }
-function assertUint8(value, name) {
-    if (!Number.isInteger(value) || value < 0 || value > 0xff) {
-        throw new TypeError(`${name} must be an unsigned 8-bit integer`);
+export function copyPqcCertificate(value) {
+    assertCanonicalCertificateVersion(value.version);
+    return {
+        version: PqcAddressScheme.CanonicalCBOR,
+        publicKeys: value.publicKeys.map((entry) => ({
+            type: entry.type,
+            publicKey: new Uint8Array(entry.publicKey)
+        }))
+    };
+}
+export function isSamePqcCertificate(left, right) {
+    if (left.version !== PqcAddressScheme.CanonicalCBOR || right.version !== PqcAddressScheme.CanonicalCBOR) {
+        return false;
+    }
+    if (left.version !== right.version || left.publicKeys.length !== right.publicKeys.length) {
+        return false;
+    }
+    return left.publicKeys.every((entry, index) => {
+        const other = right.publicKeys[index];
+        return other != null && entry.type === other.type &&
+            entry.publicKey.length === other.publicKey.length &&
+            entry.publicKey.every((value, keyIndex) => value === other.publicKey[keyIndex]);
+    });
+}
+function assertCanonicalCertificateVersion(value) {
+    if (value !== PqcAddressScheme.CanonicalCBOR) {
+        throw new TypeError(`unsupported PQC certificate version: ${value}`);
     }
 }
 function concatBytes(parts) {
@@ -64,27 +105,31 @@ function encodeByteString(value) {
     return concatBytes([encodeCborHeader(2, value.length), value]);
 }
 /**
- * Serializes a public key exactly like qoin-shor PqcCertPubkey.MarshalCBOR.
- * The leading 0x81 is intentionally retained for address compatibility.
+ * Serializes a public key exactly like the qoin-shor Version 1
+ * core-types SignPqcCertPubkey.MarshalCBOR representation.
  */
 export function serializePqcCertPubkey(value) {
     return concatBytes([
-        Uint8Array.of(0x81),
+        Uint8Array.of(0x82),
         encodeText(value.type),
         encodeByteString(new Uint8Array(value.publicKey))
     ]);
 }
 /**
- * Mirrors the current qoin-shor PQCCert.MarshalCBOR byte layout.
- * This legacy layout is not self-describing: qoin-shor writes a fixed 0x84
- * header and then emits each public key without a containing array header.
+ * Serializes the canonical two-field core-types SignPQCCert tuple used by
+ * qoin-shor Version 1: [ publicKeys, version ].
  */
 export function serializePqcCertificate(value) {
-    assertUint8(value.version, "certificate version");
+    assertCanonicalCertificateVersion(value.version);
     return concatBytes([
-        Uint8Array.of(0x84),
+        Uint8Array.of(0x82),
+        encodeCborHeader(4, value.publicKeys.length),
         ...value.publicKeys.map(serializePqcCertPubkey),
-        encodeCborHeader(0, value.version)
+        encodeCborHeader(0, PqcAddressScheme.CanonicalCBOR)
     ]);
+}
+/** Returns a stable integrity digest for the complete canonical certificate. */
+export function getPqcCertificateHash(value) {
+    return sha256(serializePqcCertificate(value));
 }
 //# sourceMappingURL=pqc-certificate.js.map

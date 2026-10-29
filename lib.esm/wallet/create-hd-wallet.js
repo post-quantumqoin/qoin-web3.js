@@ -7,7 +7,7 @@ import { MultiPqcHDWallet } from "./multi-pqc-hd-wallet.js";
 import { PqcHDWallet } from "./pqc-hd-wallet.js";
 export async function createRandomHDWallet(options) {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) {
+        if (options.walletMode === "multi") {
             return await MultiPqcHDWallet.createRandom(options);
         }
         return await PqcHDWallet.createRandom(options);
@@ -25,7 +25,7 @@ export async function createRandomHDWallet(options) {
 }
 export async function restoreHDWallet(options) {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) {
+        if (options.walletMode === "multi") {
             return await MultiPqcHDWallet.fromPhrase(options.phrase, options);
         }
         return await PqcHDWallet.fromPhrase(options.phrase, options);

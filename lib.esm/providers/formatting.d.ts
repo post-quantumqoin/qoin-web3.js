@@ -305,7 +305,7 @@ export interface TransactionResponseParams {
     /**
      *  The signature of the transaction.
      */
-    signature: Signature;
+    signature: null | Signature;
     /**
      *  The transaction access list.
      */

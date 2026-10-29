@@ -833,7 +833,7 @@ export declare class TransactionResponse implements TransactionLike<string>, Tra
     /**
      *  The signature.
      */
-    readonly signature: Signature;
+    readonly signature: null | Signature;
     /**
      *  The [[link-eip-2930]] access list for transaction types that
      *  support it, otherwise ``null``.

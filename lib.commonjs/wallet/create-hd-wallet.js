@@ -10,7 +10,7 @@ const multi_pqc_hd_wallet_js_1 = require("./multi-pqc-hd-wallet.js");
 const pqc_hd_wallet_js_1 = require("./pqc-hd-wallet.js");
 async function createRandomHDWallet(options) {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) {
+        if (options.walletMode === "multi") {
             return await multi_pqc_hd_wallet_js_1.MultiPqcHDWallet.createRandom(options);
         }
         return await pqc_hd_wallet_js_1.PqcHDWallet.createRandom(options);
@@ -29,7 +29,7 @@ async function createRandomHDWallet(options) {
 exports.createRandomHDWallet = createRandomHDWallet;
 async function restoreHDWallet(options) {
     if (options.keyType === "pqc") {
-        if ("algorithms" in options) {
+        if (options.walletMode === "multi") {
             return await multi_pqc_hd_wallet_js_1.MultiPqcHDWallet.fromPhrase(options.phrase, options);
         }
         return await pqc_hd_wallet_js_1.PqcHDWallet.fromPhrase(options.phrase, options);

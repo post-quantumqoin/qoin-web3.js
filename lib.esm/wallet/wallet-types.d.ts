@@ -17,10 +17,12 @@ export interface CreateEccHDWalletOptions {
 }
 export interface CreatePqcHDWalletOptions extends PqcHDWalletOptions {
     readonly keyType: "pqc";
+    readonly walletMode?: "single";
     readonly words?: MnemonicWordCount;
 }
 export interface CreateMultiPqcHDWalletUnifiedOptions extends CreateMultiPqcHDWalletOptions {
     readonly keyType: "pqc";
+    readonly walletMode: "multi";
 }
 export type { MnemonicWordCount } from "./mnemonic-entropy.js";
 export type CreateHDWalletOptions = CreateEccHDWalletOptions | CreatePqcHDWalletOptions | CreateMultiPqcHDWalletUnifiedOptions;
@@ -32,6 +34,7 @@ export interface RestorePqcHDWalletOptions extends Omit<CreatePqcHDWalletOptions
 }
 export interface RestoreMultiPqcHDWalletOptions extends MultiPqcHDWalletOptions {
     readonly keyType: "pqc";
+    readonly walletMode: "multi";
     readonly phrase: string;
 }
 export type RestoreHDWalletOptions = RestoreEccHDWalletOptions | RestorePqcHDWalletOptions | RestoreMultiPqcHDWalletOptions;

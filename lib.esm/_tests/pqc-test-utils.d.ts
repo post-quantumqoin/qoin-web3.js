@@ -24,6 +24,7 @@ export declare class TestPqcBackend implements PqcCryptoProvider {
         context?: Uint8Array;
     }): Promise<Uint8Array>;
     verify(options: {
+        publicKey: Uint8Array;
         algorithm: PqcAlgorithm;
         message: Uint8Array;
         signature: Uint8Array;

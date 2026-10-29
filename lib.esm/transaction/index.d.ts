@@ -36,5 +36,7 @@ export { accessListify } from "./accesslist.js";
 export { authorizationify } from "./authorization.js";
 export { computeAddress, recoverAddress } from "./address.js";
 export { Transaction } from "./transaction.js";
+export { encodeSignedPqcTransaction, encodeUnsignedPqcTransaction, getPqcTransactionSigningBytes } from "./pqc-transaction.js";
 export type { Blob, BlobLike, KzgLibrary, KzgLibraryLike, TransactionLike } from "./transaction.js";
+export type { PqcTransactionContext } from "./pqc-transaction.js";
 //# sourceMappingURL=index.d.ts.map
