@@ -41,20 +41,24 @@ export {
     pbkdf2,
     scrypt, scryptSync,
     lock,
-    Signature, SigningKey
+    Signature, SignatureType, SigningKey,
+    getPqcAlgorithmSignatureType
 } from "./crypto/index.js";
 export {
-    getPqcAlgorithmById, getPqcAlgorithmInfo, isPqcAlgorithm,
+    getPqcAlgorithmById, getPqcAlgorithmInfo, getPqcDelegatedAddress, isPqcAlgorithm,
     QOIN_DEFAULT_PQC_ALGORITHM, copyKeyReference,
-    createPqcCertificate, createPqcCertPubkey, getPqcCertKeyType,
-    serializePqcCertificate, serializePqcCertPubkey,
+    comparePqcAlgorithms, copyPqcCertificate, createPqcCertificate, createPqcCertPubkey,
+    getPqcCertificateHash, getPqcCertKeyType, isSamePqcCertificate, sortPqcAlgorithms,
+    PqcAddressScheme, serializePqcCertificate, serializePqcCertPubkey,
     InvalidPqcPrivateKeyError, InvalidPqcSeedError, PqcKeyNotFoundError,
     QoinCryptoError, UnsupportedPqcAlgorithmError
 } from "./crypto/index.js";
 export type {
     PqcAlgorithm, PqcAlgorithmInfo, PqcSignatureType, PqcKeyPairResult,
     PqcCryptoProvider, PqcKeyReference,
-    PQCCert, PqcCertKeyType, PqcCertPubkey, PqcKeypair
+    PQCCert, PqcCertKeyType, PqcCertPubkey, PqcKeypair,
+    DelegatedSignatureEnvelope, MultiPqcSignatureEnvelope,
+    PqcAlgorithmSignature, PqcAlgorithmSignatureType, SignatureEnvelope
 } from "./crypto/index.js";
 
 export {

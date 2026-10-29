@@ -1,5 +1,5 @@
 export type PqcAlgorithm = "Falcon512" | "Falcon1024" | "Dilithium3" | "Dilithium5";
-export type PqcSignatureType = 4 | 5 | 6 | 7;
+export type PqcSignatureType = 5 | 6 | 7 | 8;
 
 export interface PqcAlgorithmInfo {
     readonly id: PqcSignatureType;
@@ -16,7 +16,7 @@ export const QOIN_DEFAULT_PQC_ALGORITHM: PqcAlgorithm = "Falcon512";
 
 const algorithms: Readonly<Record<PqcAlgorithm, PqcAlgorithmInfo>> = {
     Falcon512: {
-        id: 4,
+        id: 5,
         name: "Falcon512",
         seedLength: 48,
         publicKeyLength: 897,
@@ -26,7 +26,7 @@ const algorithms: Readonly<Record<PqcAlgorithm, PqcAlgorithmInfo>> = {
         supportsPrivateKeyImport: false
     },
     Falcon1024: {
-        id: 5,
+        id: 6,
         name: "Falcon1024",
         seedLength: 48,
         publicKeyLength: 1793,
@@ -36,7 +36,7 @@ const algorithms: Readonly<Record<PqcAlgorithm, PqcAlgorithmInfo>> = {
         supportsPrivateKeyImport: false
     },
     Dilithium3: {
-        id: 6,
+        id: 7,
         name: "Dilithium3",
         seedLength: 32,
         publicKeyLength: 1952,
@@ -46,7 +46,7 @@ const algorithms: Readonly<Record<PqcAlgorithm, PqcAlgorithmInfo>> = {
         supportsPrivateKeyImport: false
     },
     Dilithium5: {
-        id: 7,
+        id: 8,
         name: "Dilithium5",
         seedLength: 32,
         publicKeyLength: 2592,

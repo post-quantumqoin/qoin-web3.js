@@ -65,7 +65,7 @@ export class TestPqcBackend implements PqcCryptoProvider {
         return expand("signature", concat(options.context || new Uint8Array(), options.message), getPqcAlgorithmInfo(options.algorithm).signatureLength);
     }
 
-    async verify(options: { algorithm: PqcAlgorithm; message: Uint8Array; signature: Uint8Array; context?: Uint8Array }): Promise<boolean> {
+    async verify(options: { publicKey: Uint8Array; algorithm: PqcAlgorithm; message: Uint8Array; signature: Uint8Array; context?: Uint8Array }): Promise<boolean> {
         const expected = expand("signature", concat(options.context || new Uint8Array(), options.message), getPqcAlgorithmInfo(options.algorithm).signatureLength);
         if (expected.length !== options.signature.length) { return false; }
         return expected.every((value, index) => value === options.signature[index]);
