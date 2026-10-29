@@ -5,6 +5,10 @@
 
 `qoin-web3.js` is a TypeScript SDK for wallets, applications and tools that interact with the Post-Quantum Qoin network.
 
+## Examples
+
+- [React Native PQC wallet](./examples/react-native-wallet/README.md)
+
 > [!IMPORTANT]
 > The project is currently being migrated from ethers.js. The package and public namespace have been renamed, but Ethereum-specific cryptography, address, transaction, provider and contract behavior remains until each subsystem is replaced and validated against the Qoin protocol. Do not use the current development version with production keys or funds.
 
