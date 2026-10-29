@@ -16,6 +16,8 @@ node_modules
 /examples/**/dist/
 /examples/**/android/.gradle/
 /examples/**/android/.cxx/
+/examples/**/android/**/.cxx/
 /examples/**/android/**/build/
+/examples/**/android/**/debug.keystore
 /examples/**/*.log
 /examples/**/*.apk
