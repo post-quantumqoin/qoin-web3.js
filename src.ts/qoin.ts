@@ -84,7 +84,8 @@ export {
 export {
     getDefaultProvider,
 
-    Block, FeeData, Log, TransactionReceipt, TransactionResponse,
+    Block, FeeData, Log, PqcTransactionResponse, TransactionReceipt, TransactionResponse,
+    broadcastPqcTransaction,
 
     AbstractSigner, NonceManager, VoidSigner,
 
@@ -145,7 +146,7 @@ export {
 export {
     Mnemonic,
     BaseWallet, HDNodeWallet, HDNodeVoidWallet,
-    Wallet, PqcWallet, PqcHDWallet, MultiPqcHDWallet,
+    Wallet, PqcWallet, PqcWalletSigner, PqcHDWallet, MultiPqcHDWallet,
 
     createRandomHDWallet, restoreHDWallet, createRandomPqcHDWallets, restorePqcHDWallets, importPrivateKeyWallet,
     getMnemonicEntropyLength, validateMnemonicEntropy,
@@ -166,9 +167,11 @@ export type {
     DecodedPqcPrivateKey,
     CreateMultiPqcHDWalletOptions,
     ImportEccPrivateKeyOptions, ImportPqcPrivateKeyOptions, ImportPrivateKeyWalletOptions,
-    MultiPqcHDWalletOptions, MultiPqcSignature, MultiPqcSignatureEntry,
-    PqcHDWalletOptions, PqcPersistedKeyReference, PqcSignature,
-    PqcWalletData, PqcWalletInit, PqcWalletOptions, PqcWalletSource,
+    MultiPqcHDWalletOptions,
+    MultiPqcHDWalletBackupPayload, PqcEncryptedJson, PqcEncryptedWalletRestoreOptions,
+    PqcEncryptOptions, PqcHDWalletBackupPayload, PqcMnemonicBackupData, PqcWalletBackupPayload,
+    PqcHDWalletOptions, PqcPersistedKeyReference,
+    PqcAccount, PqcAccountType, PqcWalletData, PqcWalletInit, PqcWalletOptions, PqcWalletSource,
     RestoreEccHDWalletOptions, RestoreHDWalletOptions, RestoreMultiPqcHDWalletOptions, RestorePqcHDWalletOptions,
     MnemonicWordCount, WalletKeyType
 } from "./wallet/index.js";

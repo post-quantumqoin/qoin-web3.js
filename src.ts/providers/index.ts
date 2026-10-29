@@ -34,6 +34,8 @@ export {
 export { Network } from "./network.js";
 
 export { NonceManager } from "./signer-noncemanager.js";
+export { PqcTransactionResponse } from "./pqc-transaction-response.js";
+export { broadcastPqcTransaction } from "./broadcast-pqc-transaction.js";
 
 export {
     NetworkPlugin,

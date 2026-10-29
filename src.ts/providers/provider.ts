@@ -1393,7 +1393,7 @@ export class TransactionResponse implements TransactionLike<string>, Transaction
     /**
      *  The signature.
      */
-    readonly signature!: Signature;
+    readonly signature!: null | Signature;
 
     /**
      *  The [[link-eip-2930]] access list for transaction types that
