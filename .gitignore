@@ -9,3 +9,13 @@ dist/*.gz
 **/.DS_Store
 
 .iterm2-project
+node_modules
+
+# Generated package and example artifacts
+/dist/
+/examples/**/dist/
+/examples/**/android/.gradle/
+/examples/**/android/.cxx/
+/examples/**/android/**/build/
+/examples/**/*.log
+/examples/**/*.apk
