@@ -117,6 +117,7 @@ export {
 export {
     accessListify, authorizationify,
     computeAddress, recoverAddress,
+    encodeSignedPqcTransaction, encodeUnsignedPqcTransaction, getPqcTransactionSigningBytes,
     Transaction
 } from "./transaction/index.js";
 
@@ -229,7 +230,7 @@ export type {
     AccessList, AccessListish, AccessListEntry,
     Authorization, AuthorizationLike,
     Blob, BlobLike, KzgLibrary, KzgLibraryLike,
-    TransactionLike
+    PqcTransactionContext, TransactionLike
 } from "./transaction/index.js";
 
 export type {
