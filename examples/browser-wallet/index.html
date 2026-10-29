@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="qoin-web3 browser wallet example backed by crypto-wasm" />
+    <title>Qoin Web3 Browser Wallet</title>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">qoin-web3.js + crypto-wasm</p>
+        <h1>Browser PQC Wallet Test</h1>
+        <p>Create a multi-algorithm wallet, sign and verify messages, and broadcast transactions through Qoin JSON-RPC.</p>
+      </header>
+
+      <section class="card">
+        <div class="section-title"><span>1</span><h2>Create Wallet</h2></div>
+        <div class="grid">
+          <label>Network ID<input id="network-id" type="number" min="1" value="42" /></label>
+          <label>Mnemonic words<select id="word-count"><option value="12">12</option><option value="24" selected>24</option></select></label>
+          <label class="wide">Derivation path<input id="derivation-path" value="m/44'/999'/0'/0'/0'" /></label>
+        </div>
+        <button id="create-wallet">Create Falcon512 + Dilithium3 Wallet</button>
+        <div class="result-grid">
+          <div><strong>Status</strong><output id="provider-status">Loading crypto-wasm…</output></div>
+          <div><strong>Address</strong><output id="wallet-address">Not created</output></div>
+          <div><strong>Algorithms</strong><output id="wallet-algorithms">-</output></div>
+          <details><summary>Show mnemonic (testing only)</summary><output id="wallet-mnemonic">-</output></details>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><span>2</span><h2>Sign Message</h2></div>
+        <p class="hint">Enter the original message and generate a signature. This step does not verify it automatically.</p>
+        <label>Message to sign<textarea id="signing-message" rows="3">hello qoin browser</textarea></label>
+        <div class="actions">
+          <button id="sign-message" disabled>Sign Message</button>
+          <button id="copy-signature" class="secondary" disabled>Copy Signature JSON</button>
+        </div>
+        <label>core-types-compatible signature envelope<textarea id="signature-output" rows="12" readonly placeholder="The generated signature can be viewed and copied here"></textarea></label>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><span>3</span><h2>Import Signature and Verify Message</h2></div>
+        <p class="hint">The verification message and signature can be edited independently. Any message change should invalidate the original signature.</p>
+        <label>Message to verify<textarea id="verification-message" rows="3" placeholder="Enter the exact message that was signed"></textarea></label>
+        <label>Imported signature JSON<textarea id="imported-signature" rows="12" placeholder="Paste the signature JSON generated in step 2"></textarea></label>
+        <div class="actions">
+          <button id="use-generated-signature" class="secondary" disabled>Use Generated Message and Signature</button>
+          <button id="prepare-tampered-message" class="secondary" disabled>Prepare Tampered Message</button>
+          <button id="verify-message" disabled>Verify Message Signature</button>
+        </div>
+        <div class="result-grid">
+          <div><strong>Verification result</strong><output id="verification-result">Not verified</output></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><span>4</span><h2>Send Transaction</h2></div>
+        <p class="hint">The RPC server must allow browser CORS requests, and its chainId must match the wallet network ID.</p>
+        <div class="grid">
+          <label class="wide">RPC URL<input id="rpc-url" value="http://127.0.0.1:1234/rpc/v1" /></label>
+          <label class="wide">Recipient address<input id="recipient" placeholder="0x…" /></label>
+          <label>Amount (QOIN)<input id="amount" value="0.001" /></label>
+        </div>
+        <button id="send-transaction" class="danger" disabled>Sign and Broadcast Transaction</button>
+        <label>Transaction result<textarea id="transaction-output" rows="8" readonly placeholder="The transaction hash and rawTransaction will appear here"></textarea></label>
+      </section>
+
+      <section class="card log-card">
+        <div class="section-title"><span>5</span><h2>Runtime Log</h2></div>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
