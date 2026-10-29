@@ -152,6 +152,8 @@ export {
     getMnemonicEntropyLength, validateMnemonicEntropy,
 
     decodePqcPrivateKey, encodePqcPrivateKey, validatePqcPrivateKey,
+    decryptPqcKeystore, encryptPqcKeystore, isPqcKeystoreJson,
+    InvalidPqcKeystoreError, PqcKeystoreDecryptionError,
     PrivateKeyExportUnsupportedError, QoinWalletError,
 
     defaultPath,

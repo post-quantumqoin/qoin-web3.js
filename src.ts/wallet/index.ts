@@ -49,6 +49,8 @@ export { createRandomHDWallet, restoreHDWallet } from "./create-hd-wallet.js";
 export { importPrivateKeyWallet } from "./import-private-key-wallet.js";
 export { getMnemonicEntropyLength, validateMnemonicEntropy } from "./mnemonic-entropy.js";
 export { decodePqcPrivateKey, encodePqcPrivateKey, validatePqcPrivateKey } from "./pqc-private-key-codec.js";
+export { decryptPqcKeystore, encryptPqcKeystore, isPqcKeystoreJson } from "./pqc-json-keystore.js";
+export { InvalidPqcKeystoreError, PqcKeystoreDecryptionError } from "./pqc-json-keystore-errors.js";
 export { PrivateKeyExportUnsupportedError, QoinWalletError } from "./wallet-errors.js";
 
 
