@@ -1,32 +1,23 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+node_modules/**
+output/**
 
-# Test binary, built with `go test -c`
-*.test
+**/*.save
+**/*.swp
+**/*.tgz
+dist/*.gz
 
-# Code coverage profiles and other test artifacts
-*.out
-coverage.*
-*.coverprofile
-profile.cov
+**/.DS_Store
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+.iterm2-project
+node_modules
 
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
-.env
-
-# Editor/IDE
-# .idea/
-# .vscode/
+# Generated package and example artifacts
+/dist/
+/examples/**/dist/
+/examples/**/android/.gradle/
+/examples/**/android/.cxx/
+/examples/**/android/**/.cxx/
+/examples/**/android/**/build/
+/examples/**/android/**/debug.keystore
+/examples/**/*.log
+/examples/**/*.apk

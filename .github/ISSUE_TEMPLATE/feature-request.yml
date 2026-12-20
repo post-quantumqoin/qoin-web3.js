@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest a new feature or addition to qoin-web3.js
+title: "Feature Request Title"
+labels: [ "enhancement" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with an [Idea discussion](https://github.com/post-quantumqoin/qoin-web3.js/discussions) to discuss the feature and its impact on the library.
+
+        Keep in mind that features increase library size and may require additional dependencies. qoin-web3.js aims to keep its core small, so platform-specific features may belong in separate packages.
+  - type: textarea
+    id: about-the-feature
+    attributes:
+      label: Describe the Feature
+      description: Please describe the feature, the problem it is solving, your solution and alternatives you've considered.
+      placeholder: e.g. I want qoin-web3.js to support a new signing backend.
+    validations:
+      required: true
+  - type: textarea
+    id: code-example
+    attributes:
+      label: Code Example
+      description: Optionally, provide an example of how the feature would be used in code.
+      placeholder: e.g. provider.doMagic()
+      render: shell

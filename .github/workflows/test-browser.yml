@@ -1,0 +1,26 @@
+name: Browser Bundle
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-browser:
+    name: Build browser distributions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build browser bundles
+        run: npm run build-dist
+      - name: Verify bundle names
+        run: test -f dist/qoin-web3.js && test -f dist/qoin-web3.min.js && test -f dist/qoin-web3.umd.js && test -f dist/qoin-web3.umd.min.js

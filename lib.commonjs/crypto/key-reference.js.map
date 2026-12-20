@@ -1,0 +1,1 @@
+{"version":3,"file":"key-reference.js","sourceRoot":"","sources":["../../src.ts/crypto/key-reference.ts"],"names":[],"mappings":";;;AAKA,SAAgB,gBAAgB,CAAC,MAAuB;IACpD,IAAI,MAAM,CAAC,IAAI,KAAK,QAAQ,EAAE;QAC1B,OAAO,EAAE,IAAI,EAAE,QAAQ,EAAE,UAAU,EAAE,IAAI,UAAU,CAAC,MAAM,CAAC,UAAU,CAAC,EAAE,CAAC;KAC5E;IACD,OAAO,EAAE,GAAG,MAAM,EAAE,CAAC;AACzB,CAAC;AALD,4CAKC"}

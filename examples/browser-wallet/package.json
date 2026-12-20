@@ -1,0 +1,20 @@
+{
+  "name": "qoin-web3-browser-wallet-example",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@post-quantumqoin/crypto-wasm": "file:../../../crypto-wasm",
+    "@post-quantumqoin/js-address": "file:../../../js-address",
+    "@post-quantumqoin/qoin-web3": "file:../.."
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vite": "^7.1.7"
+  }
+}

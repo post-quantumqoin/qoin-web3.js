@@ -1,0 +1,30 @@
+name: Generate Documentation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  docs:
+    name: Build documentation preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: "0"
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install documentation generator
+        run: npm install --no-save 'https://github.com/ricmoo/flatworm.git#tsdocs'
+      - name: Build documentation
+        run: node node_modules/flatworm/lib/cli-test ./docs.wrm/config.mjs
+      - name: Upload documentation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qoin-web3-docs
+          path: output/docs/
